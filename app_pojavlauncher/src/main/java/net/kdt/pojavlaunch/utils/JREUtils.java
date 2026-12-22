@@ -229,6 +229,7 @@ public class JREUtils {
                 envMap.put("MG_DIR_PATH", Tools.DIR_DATA + "/MobileGlues");
                 envMap.put("LIBGL_ES", "3");
                 envMap.put("POJAVEXEC_EGL","libmobileglues.so");
+                Tools.useSFPEW = false;
             }
             /*
                 Set these to enable ANGLE on GL4ES
