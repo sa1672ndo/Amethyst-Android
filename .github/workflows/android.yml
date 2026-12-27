@@ -23,7 +23,6 @@ jobs:
           submodules: "recursive"
 
       - name: Update glslang sources
-        if: github.ref_name == 'test3' || github.head_ref == 'test3'
         run: |
           cd MobileGL/3rdparty/glslang
           ./update_glslang_sources.py
