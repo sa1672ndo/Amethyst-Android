@@ -6,7 +6,9 @@
         <item name="2">@string/mcl_setting_renderer_mesa_zink</item>
         <item name="3">@string/mcl_setting_renderer_mesa_virgl</item>
         <item name="4">@string/mcl_setting_renderer_mesa_freedreno</item>
-        <item name="5">@string/mcl_setting_renderer_ltw</item>
+        <item name="5">@string/mcl_setting_renderer_mobilegl_gles</item>
+        <item name="6">@string/mcl_setting_renderer_mobilegl_vk</item>
+        <item name="7">@string/mcl_setting_renderer_ltw</item>
     </string-array>
 
     <string-array name="menu_customcontrol">
@@ -43,6 +45,8 @@
         <item>mesa_gallium_zink</item>
         <item>mesa_gallium_virgl</item>
         <item>mesa_gallium_freedreno</item>
+        <item>opengles_mobilegl_gles</item>
+        <item>opengles_mobilegl_vk</item>
         <item>opengles3_ltw</item>
     </string-array>
     <string-array name="download_source_names">

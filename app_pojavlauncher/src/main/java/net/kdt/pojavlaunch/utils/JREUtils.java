@@ -281,9 +281,22 @@ public class JREUtils {
                 // Don't use with Zink, it also does the same thing.
                 Tools.useSFPEW = false;
             }
-            if (Tools.useSFPEW) {
-                envMap.put("SFPEW_EGL", envMap.get("POJAVEXEC_EGL"));
+            if (LOCAL_RENDERER.equals("opengles_mobilegl_gles")){
+                envMap.put("MOBILEGL_BACKEND_TYPE", "DirectGLES");
+                if (Tools.useANGLE) {
+                    envMap.put("MOBILEGL_ESPRYT_USE_ANGLE", "1");
+                }
             }
+            if (LOCAL_RENDERER.equals("opengles_mobilegl_vk")){
+                envMap.put("MOBILEGL_BACKEND_TYPE", "DirectVulkan");
+            }
+            if (LOCAL_RENDERER.startsWith("opengles_mobilegl_")){
+                envMap.put("POJAVEXEC_EGL","libMobileGL.so");
+                envMap.put("LIBGL_ES", "3");
+            }
+        }
+        if (Tools.useSFPEW) {
+            envMap.put("SFPEW_EGL", envMap.get("POJAVEXEC_EGL"));
         }
 
         if(LauncherPreferences.PREF_BIG_CORE_AFFINITY) envMap.put("POJAV_BIG_CORE_AFFINITY", "1");
@@ -576,6 +589,8 @@ public class JREUtils {
             case "mesa_gallium_zink":
             case "mesa_gallium_virgl":
             case "mesa_gallium_freedreno": renderLibrary = "libglxshim.so"; break;
+            case "opengles_mobilegl_vk":
+            case "opengles_mobilegl_gles": renderLibrary = "libMobileGL.so"; break;
             case "opengles3_ltw" : renderLibrary = "libltw.so"; break;
             case "opengles_system_gles" : return null; // Literally nothing, this is for system GLES.
             default:
